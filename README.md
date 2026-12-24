@@ -183,3 +183,26 @@ Released under the terms in [`LICENSE`](./LICENSE).
 - RPO: < 1 second (WAL streaming)
 
 We perform quarterly DR exercises.
+
+
+## Architecture
+
+```
+webcmd/
+├── src/main/java/com/example/webcmd/
+│   ├── controller/     # REST endpoints
+│   ├── service/        # Business logic
+│   ├── repository/     # Data access (JPA)
+│   └── model/          # Domain entities
+├── src/test/           # Unit + integration tests
+└── docker/             # Dockerfiles & compose files
+```
+
+```mermaid
+graph LR
+  Client --> API[REST Controller]
+  API --> Service[Business Service]
+  Service --> Repo[Repository]
+  Repo --> DB[(Database)]
+  DB --> Cache[(Redis Cache)]
+```
