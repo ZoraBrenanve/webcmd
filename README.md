@@ -266,3 +266,34 @@ erdDiagram
 
 ### Flyway migrations
 All schema changes via Flyway — files in `src/main/resources/db/migration/`
+
+
+## JVM Tuning
+
+### Recommended Flags (Java 21, Production)
+```
+-XX:+UseG1GC
+-XX:MaxGCPauseMillis=200
+-Xms2g -Xmx2g
+-XX:+AlwaysPreTouch
+-XX:+UseStringDeduplication
+-XX:+EnableDynamicAgentLoading
+-Djava.security.egd=file:/dev/urandom
+```
+
+### Heap Sizing Rule
+```
+Heap = Container memory limit * 0.7
+# For a 4G container → Heap = 2.8G
+```
+
+### Garbage Collector Choice
+| GC | Best For | Pause | Throughput |
+|----|----------|-------|------------|
+| **G1** | General-purpose (default since JDK 9) | ⭐⭐⭐ | ⭐⭐⭐ |
+| ZGC | Ultra-low pause (<10ms) | ⭐⭐⭐⭐⭐ | ⭐⭐ |
+| Parallel | Batch jobs | ⭐ | ⭐⭐⭐⭐⭐ |
+| Shenandoah | Low-pause alternative to ZGC | ⭐⭐⭐⭐ | ⭐⭐⭐ |
+
+### Observe GC
+Add to flags: `-Xlog:gc*:file=gc.log:time,uptime,level,tags`
